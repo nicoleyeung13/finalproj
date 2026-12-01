@@ -20,6 +20,7 @@
   let activeModalQty = 1;
   let authMode = "signin";
   let toastTimer = null;
+  let popupReady = false;
 
   // =========================================================================
   // Persistence
@@ -96,8 +97,61 @@
 
     if (route === "shop") renderShopGrid();
     if (route === "account") renderAccountView();
+    syncCornerAuthPopup();
 
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // =========================================================================
+  // Corner Auth Prompt Pop-up
+  // =========================================================================
+  const POPUP_DISMISSED_KEY = "softveil_auth_popup_dismissed";
+
+  function isCornerPopupDismissed() {
+    try {
+      return sessionStorage.getItem(POPUP_DISMISSED_KEY) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function dismissCornerPopup() {
+    try {
+      sessionStorage.setItem(POPUP_DISMISSED_KEY, "1");
+    } catch {
+      // Ignore storage errors
+    }
+    const popup = document.getElementById("auth-corner-popup");
+    if (popup) popup.hidden = true;
+  }
+
+  function syncCornerAuthPopup() {
+    const popup = document.getElementById("auth-corner-popup");
+    if (!popup) return;
+    const shouldHide =
+      !popupReady ||
+      Boolean(state.account) ||
+      state.route === "account" ||
+      isCornerPopupDismissed();
+    popup.hidden = shouldHide;
+  }
+
+  function setAuthMode(mode) {
+    authMode = mode === "register" ? "register" : "signin";
+    document.querySelectorAll(".auth-tab").forEach((t) => {
+      const active = t.dataset.authMode === authMode;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", String(active));
+    });
+    const isRegister = authMode === "register";
+    document.getElementById("auth-name-field").hidden = !isRegister;
+    document.getElementById("auth-password").autocomplete = isRegister
+      ? "new-password"
+      : "current-password";
+    document.getElementById("auth-submit-btn").textContent = isRegister
+      ? "CREATE ACCOUNT"
+      : "SIGN IN";
+    setAuthFeedback({});
   }
 
   // =========================================================================
@@ -919,22 +973,51 @@
     // Account Auth & Profile (Firebase Google + Email/Password)
     document.querySelectorAll(".auth-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
-        authMode = tab.dataset.authMode;
-        document.querySelectorAll(".auth-tab").forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle("active", active);
-          t.setAttribute("aria-selected", String(active));
-        });
-        const isRegister = authMode === "register";
-        document.getElementById("auth-name-field").hidden = !isRegister;
-        document.getElementById("auth-password").autocomplete = isRegister
-          ? "new-password"
-          : "current-password";
-        document.getElementById("auth-submit-btn").textContent = isRegister
-          ? "CREATE ACCOUNT"
-          : "SIGN IN";
-        setAuthFeedback({});
+        setAuthMode(tab.dataset.authMode);
       });
+    });
+
+    // Corner Auth Prompt Pop-up actions
+    document.getElementById("close-corner-popup").addEventListener("click", dismissCornerPopup);
+
+    document.getElementById("corner-signin-btn").addEventListener("click", () => {
+      dismissCornerPopup();
+      setAuthMode("signin");
+      setRoute("account");
+      setTimeout(() => document.getElementById("auth-email").focus(), 60);
+    });
+
+    document.getElementById("corner-register-btn").addEventListener("click", () => {
+      dismissCornerPopup();
+      setAuthMode("register");
+      setRoute("account");
+      setTimeout(() => document.getElementById("auth-name").focus(), 60);
+    });
+
+    document.getElementById("corner-google-btn").addEventListener("click", async () => {
+      const auth = getAuthInstance();
+      const provider = window.softveilGoogleProvider;
+      if (!auth || !provider) {
+        dismissCornerPopup();
+        setRoute("account");
+        setAuthFeedback({
+          error: "Firebase Authentication failed to load. Check your network connection and reload."
+        });
+        return;
+      }
+
+      try {
+        const result = await auth.signInWithPopup(provider);
+        setAccountFromFirebaseUser(result.user);
+        saveState();
+        syncCornerAuthPopup();
+        renderAccountView();
+        showToast(`Signed in as ${state.account.name}`);
+      } catch (err) {
+        dismissCornerPopup();
+        setRoute("account");
+        setAuthFeedback({ error: formatFirebaseAuthError(err) });
+      }
     });
 
     document.getElementById("google-signin-btn").addEventListener("click", async () => {
@@ -1116,8 +1199,10 @@
     const auth = getAuthInstance();
     if (auth) {
       auth.onAuthStateChanged((user) => {
+        popupReady = true;
         setAccountFromFirebaseUser(user);
         saveState();
+        syncCornerAuthPopup();
         if (state.route === "account") {
           renderAccountView();
         }
@@ -1125,6 +1210,10 @@
     }
 
     setRoute(getRouteFromHash(), false);
+    setTimeout(() => {
+      popupReady = true;
+      syncCornerAuthPopup();
+    }, 700);
   }
 
   init();
