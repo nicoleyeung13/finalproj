@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Softveil — the quiet ritual of skincare</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Brand Header -->
+  <header class="brand-header">
+    <button
+      type="button"
+      class="brand-logo"
+      id="brand-home-btn"
+      aria-label="Softveil Home"
+    >
+      Softveil
+    </button>
+  </header>
+
+  <!-- Primary Navigation Bar (overlays hero on Home, solid subtle bar on subpages) -->
+  <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+    <div class="nav-group nav-left">
+      <button type="button" class="nav-link" data-route="shop" id="nav-shop">
+        SHOP
+      </button>
+      <button type="button" class="nav-link" data-route="about" id="nav-about">
+        ABOUT
+      </button>
+    </div>
+
+    <div class="nav-group nav-right">
+      <button type="button" class="nav-link" id="nav-search" aria-haspopup="dialog">
+        SEARCH
+      </button>
+      <button type="button" class="nav-link" data-route="account" id="nav-account">
+        ACCOUNT
+      </button>
+      <button
+        type="button"
+        class="nav-link"
+        id="nav-cart"
+        aria-haspopup="dialog"
+      >
+        CART (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </nav>
+
+  <main id="app-main">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active" aria-labelledby="hero-tagline">
+      <div class="hero-banner">
+        <img src="assets/images/hero-silk.jpg" alt="" class="hero-image" aria-hidden="true" />
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p id="hero-tagline" class="hero-tagline">the quiet ritual of skincare</p>
+          <button type="button" class="hero-cta" id="hero-shop-btn">
+            SHOP NOW
+          </button>
+        </div>
+      </div>
+
+      <section class="catalog-section" aria-label="Featured products">
+        <div class="product-grid" id="home-product-grid"></div>
+      </section>
+    </section>
+
+    <!-- SHOP VIEW -->
+    <section id="view-shop" class="view" hidden aria-labelledby="shop-heading">
+      <div class="subpage-shell">
+        <div class="subpage-header">
+          <div>
+            <p class="eyebrow">FORMULATIONS</p>
+            <h1 id="shop-heading" class="subpage-title">Shop All</h1>
+          </div>
+          <div class="shop-controls">
+            <div class="category-filters" id="category-filters" role="tablist" aria-label="Filter by category">
+              <button type="button" class="filter-pill active" data-category="all">ALL</button>
+              <button type="button" class="filter-pill" data-category="cleansers">CLEANSERS &amp; TONERS</button>
+              <button type="button" class="filter-pill" data-category="treatments">SERUMS &amp; EYE</button>
+              <button type="button" class="filter-pill" data-category="moisture">MOISTURISERS &amp; LIP</button>
+            </div>
+            <label class="sort-control">
+              <span class="sr-only">Sort products</span>
+              <select id="shop-sort" aria-label="Sort products">
+                <option value="featured">SORT: FEATURED</option>
+                <option value="price-asc">PRICE: LOW TO HIGH</option>
+                <option value="price-desc">PRICE: HIGH TO LOW</option>
+                <option value="name-asc">NAME: A TO Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="product-grid" id="shop-product-grid"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT VIEW (clean blank editorial placeholder for user to populate later) -->
+    <section id="view-about" class="view" hidden aria-labelledby="about-heading">
+      <div class="subpage-shell about-shell">
+        <div class="about-frame">
+          <p class="eyebrow">ABOUT</p>
+          <h1 id="about-heading" class="subpage-title">Softveil</h1>
+          <div class="about-placeholder-block">
+            <p class="about-placeholder-note">
+              About page content will be added here later.
+            </p>
+          </div>
+          <div class="about-actions">
+            <button type="button" class="btn-outline" data-route="shop">
+              RETURN TO SHOP
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCOUNT VIEW -->
+    <section id="view-account" class="view" hidden aria-labelledby="account-heading">
+      <div class="subpage-shell account-shell">
+        <div id="account-auth-panel" class="account-panel">
+          <p class="eyebrow">MEMBER ACCESS</p>
+          <h1 id="account-heading" class="subpage-title">Account</h1>
+
+          <button type="button" class="btn-google" id="google-signin-btn">
+            <svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+            </svg>
+            <span>CONTINUE WITH GOOGLE</span>
+          </button>
+
+          <div class="auth-divider"><span>OR WITH EMAIL</span></div>
+
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" data-auth-mode="signin" role="tab" aria-selected="true">
+              SIGN IN
+            </button>
+            <button type="button" class="auth-tab" data-auth-mode="register" role="tab" aria-selected="false">
+              CREATE ACCOUNT
+            </button>
+          </div>
+
+          <form id="auth-form" class="editorial-form" novalidate>
+            <div class="form-field" id="auth-name-field" hidden>
+              <label for="auth-name">FULL NAME</label>
+              <input id="auth-name" name="name" type="text" placeholder="Your name" autocomplete="name" />
+            </div>
+            <div class="form-field">
+              <label for="auth-email">EMAIL</label>
+              <input id="auth-email" name="email" type="email" placeholder="you@gmail.com" autocomplete="email" required />
+            </div>
+            <div class="form-field">
+              <label for="auth-password">PASSWORD</label>
+              <input id="auth-password" name="password" type="password" placeholder="At least 6 characters" autocomplete="current-password" required />
+            </div>
+            <p id="auth-error" class="form-error" role="alert" hidden></p>
+            <p id="auth-status" class="form-status" role="status" hidden></p>
+            <button type="submit" class="btn-solid" id="auth-submit-btn">SIGN IN</button>
+          </form>
+
+          <div class="auth-footer-actions">
+            <button type="button" class="text-link-btn" id="forgot-password-btn">
+              Forgot password?
+            </button>
+          </div>
+        </div>
+
+        <div id="account-profile-panel" class="account-dashboard" hidden>
+          <div class="subpage-header">
+            <div>
+              <p class="eyebrow" id="profile-provider-badge">MEMBER ACCOUNT</p>
+              <h1 class="subpage-title" id="profile-greeting">Your Ritual</h1>
+            </div>
+            <button type="button" class="btn-outline" id="sign-out-btn">SIGN OUT</button>
+          </div>
+
+          <div class="account-grid">
+            <div class="account-card">
+              <h2 class="account-card-title">PROFILE DETAILS</h2>
+              <form id="profile-form" class="editorial-form">
+                <div class="form-field">
+                  <label for="profile-name">NAME</label>
+                  <input id="profile-name" type="text" />
+                </div>
+                <div class="form-field">
+                  <label for="profile-email">EMAIL</label>
+                  <input id="profile-email" type="email" disabled />
+                </div>
+                <div class="form-field">
+                  <label for="profile-notes">SKIN NOTES</label>
+                  <textarea id="profile-notes" rows="3" placeholder="Dry, sensitive, evening ritual preferences..."></textarea>
+                </div>
+                <button type="submit" class="btn-solid">SAVE PROFILE</button>
+              </form>
+            </div>
+
+            <div class="account-card">
+              <h2 class="account-card-title">SAVED PRODUCTS</h2>
+              <div id="account-saved-list" class="account-list"></div>
+            </div>
+
+            <div class="account-card account-card-wide">
+              <h2 class="account-card-title">ORDER HISTORY</h2>
+              <div id="account-orders-list" class="account-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Editorial Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">Softveil</span>
+      <div class="footer-links">
+        <button type="button" class="footer-link" data-route="shop">SHOP</button>
+        <button type="button" class="footer-link" data-route="about">ABOUT</button>
+        <button type="button" class="footer-link" id="footer-search-btn">SEARCH</button>
+        <button type="button" class="footer-link" data-route="account">ACCOUNT</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="overlay-backdrop" id="search-overlay" hidden role="dialog" aria-modal="true" aria-label="Search products">
+    <div class="search-modal">
+      <div class="search-modal-top">
+        <span class="eyebrow">SEARCH SOFTVEIL</span>
+        <button type="button" class="icon-close" id="close-search-btn" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-input-wrap">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search skincare (e.g. serum, balm, toner)..."
+          autocomplete="off"
+        />
+      </div>
+      <div class="search-suggestions" id="search-suggestions">
+        <button type="button" class="suggestion-chip" data-query="moisturiser">MOISTURISER</button>
+        <button type="button" class="suggestion-chip" data-query="balm">BALM</button>
+        <button type="button" class="suggestion-chip" data-query="serum">SERUM</button>
+        <button type="button" class="suggestion-chip" data-query="toner">TONER</button>
+        <button type="button" class="suggestion-chip" data-query="eye">EYE CREAM</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="overlay-backdrop" id="product-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+    <div class="product-modal">
+      <button type="button" class="icon-close modal-close-corner" id="close-product-modal" aria-label="Close product details">✕</button>
+      <div class="product-modal-layout">
+        <div class="product-modal-media" id="modal-product-media">
+          <div class="image-placeholder-inner">
+            <span>IMAGE COMING SOON</span>
+          </div>
+        </div>
+        <div class="product-modal-info">
+          <p class="eyebrow" id="modal-product-category"></p>
+          <h2 id="modal-product-title" class="product-modal-title"></h2>
+          <div class="product-modal-meta">
+            <span class="stars" id="modal-product-stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="product-modal-price" id="modal-product-price"></span>
+          </div>
+          <p class="product-modal-desc" id="modal-product-desc"></p>
+
+          <div class="variant-block">
+            <span class="field-label">SIZE</span>
+            <div class="variant-options" id="modal-size-options"></div>
+          </div>
+
+          <div class="modal-actions-row">
+            <div class="qty-stepper" aria-label="Quantity">
+              <button type="button" id="modal-qty-minus" aria-label="Decrease quantity">−</button>
+              <span id="modal-qty-value">1</span>
+              <button type="button" id="modal-qty-plus" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="btn-solid flex-grow" id="modal-add-to-cart">
+              ADD TO CART
+            </button>
+            <button type="button" class="btn-outline" id="modal-toggle-save" aria-label="Save to account">
+              SAVE
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART SLIDE-OVER DRAWER -->
+  <div class="drawer-backdrop" id="cart-drawer-backdrop" hidden role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <aside class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h2>CART (<span id="drawer-cart-count">0</span>)</h2>
+        <button type="button" class="icon-close" id="close-cart-btn" aria-label="Close cart">✕</button>
+      </div>
+
+      <div id="cart-items-container" class="cart-items-container"></div>
+
+      <div id="cart-checkout-container" class="cart-checkout-container" hidden>
+        <div class="cart-shipping-note" id="cart-shipping-note"></div>
+        <div class="cart-subtotal-row">
+          <span>SUBTOTAL</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <button type="button" class="btn-solid full-width" id="open-checkout-btn">
+          PROCEED TO CHECKOUT
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="overlay-backdrop" id="checkout-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="checkout-modal">
+      <div class="search-modal-top">
+        <span class="eyebrow">CHECKOUT</span>
+        <button type="button" class="icon-close" id="close-checkout-btn" aria-label="Close checkout">✕</button>
+      </div>
+      <h2 id="checkout-title" class="subpage-title">Complete Order</h2>
+
+      <form id="checkout-form" class="editorial-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="chk-name">FULL NAME</label>
+            <input id="chk-name" type="text" required placeholder="Alex Morgan" />
+          </div>
+          <div class="form-field">
+            <label for="chk-email">EMAIL</label>
+            <input id="chk-email" type="email" required placeholder="alex@example.com" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="chk-address">SHIPPING ADDRESS</label>
+          <input id="chk-address" type="text" required placeholder="123 Mercer Street, New York, NY" />
+        </div>
+        <div class="checkout-summary">
+          <div class="cart-subtotal-row">
+            <span>ORDER TOTAL</span>
+            <span id="checkout-total">$0.00</span>
+          </div>
+        </div>
+        <button type="submit" class="btn-solid full-width">PLACE ORDER</button>
+      </form>
+
+      <div id="checkout-confirmation" class="checkout-confirmation" hidden>
+        <p class="eyebrow">ORDER CONFIRMED</p>
+        <h3 class="subpage-title">Thank you.</h3>
+        <p class="confirmation-text" id="confirmation-details"></p>
+        <button type="button" class="btn-solid" id="confirmation-done-btn">CONTINUE SHOPPING</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script>
+  <script src="firebase-config.js" defer></script>
+  <script src="products.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
+
