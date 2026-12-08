@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Softveil — the quiet ritual of skincare</title>
   <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </head>
 <body>
   <!-- Top Brand Header -->
@@ -260,9 +261,63 @@
     <div class="product-modal">
       <button type="button" class="icon-close modal-close-corner" id="close-product-modal" aria-label="Close product details">✕</button>
       <div class="product-modal-layout">
-        <div class="product-modal-media" id="modal-product-media">
-          <div class="image-placeholder-inner">
-            <span>IMAGE COMING SOON</span>
+        <div class="product-media-column">
+          <div class="product-modal-media" id="modal-product-media">
+            <div class="media-slide is-active" id="modal-slide-render"></div>
+            <div class="media-slide" id="modal-slide-3d" aria-hidden="true"></div>
+
+            <button
+              type="button"
+              class="media-nav-btn media-nav-prev"
+              id="modal-media-prev"
+              aria-label="Previous product view (Rendered image)"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              class="media-nav-btn media-nav-next"
+              id="modal-media-next"
+              aria-label="Next product view (3D model)"
+            >
+              ›
+            </button>
+
+            <div class="media-3d-toolbar" id="modal-3d-toolbar" hidden>
+              <span class="media-3d-hint">DRAG TO ROTATE · SCROLL TO ZOOM</span>
+              <div class="media-3d-actions">
+                <button type="button" class="media-3d-btn" id="modal-3d-zoom-out" aria-label="Zoom out 3D model">−</button>
+                <button type="button" class="media-3d-btn" id="modal-3d-zoom-in" aria-label="Zoom in 3D model">+</button>
+                <button type="button" class="media-3d-btn media-3d-reset" id="modal-3d-reset" aria-label="Reset 3D camera">RESET</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="media-pagination" id="modal-media-pagination">
+            <div class="media-page-tabs" role="tablist" aria-label="Product media view">
+              <button
+                type="button"
+                class="media-page-tab active"
+                data-media-page="0"
+                role="tab"
+                aria-selected="true"
+              >
+                01 · RENDER
+              </button>
+              <button
+                type="button"
+                class="media-page-tab"
+                data-media-page="1"
+                role="tab"
+                aria-selected="false"
+              >
+                02 · 3D VIEW
+              </button>
+            </div>
+            <div class="media-dots" aria-hidden="true">
+              <button type="button" class="media-dot active" data-media-page="0" tabindex="-1"></button>
+              <button type="button" class="media-dot" data-media-page="1" tabindex="-1"></button>
+            </div>
           </div>
         </div>
         <div class="product-modal-info">

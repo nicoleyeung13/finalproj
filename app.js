@@ -18,6 +18,8 @@
   let activeModalProduct = null;
   let activeModalSizeIdx = 0;
   let activeModalQty = 1;
+  let activeModalPage = 0;
+  let activeModelViewer = null;
   let authMode = "signin";
   let toastTimer = null;
   let popupReady = false;
@@ -289,6 +291,63 @@
   // =========================================================================
   // Product Detail Modal
   // =========================================================================
+  function createModelViewerElement(product) {
+    const viewer = document.createElement("model-viewer");
+    viewer.setAttribute("src", product.model);
+    viewer.setAttribute("alt", `${product.name} 3D model`);
+    viewer.setAttribute("camera-controls", "");
+    viewer.setAttribute("auto-rotate", "");
+    viewer.setAttribute("rotation-per-second", "20deg");
+    viewer.setAttribute("environment-image", "neutral");
+    viewer.setAttribute("shadow-intensity", "0.8");
+    viewer.setAttribute("camera-orbit", product.modelOrbit || "0deg 75deg auto");
+    viewer.setAttribute("min-camera-orbit", "auto auto 35%");
+    viewer.setAttribute("max-camera-orbit", "auto auto 240%");
+    viewer.setAttribute("interaction-prompt", "none");
+    return viewer;
+  }
+
+  function setModalMediaPage(pageIndex) {
+    if (!activeModalProduct) return;
+    const hasModel = Boolean(activeModalProduct.model);
+    const maxPage = hasModel ? 1 : 0;
+    activeModalPage = Math.max(0, Math.min(maxPage, pageIndex));
+
+    const renderSlide = document.getElementById("modal-slide-render");
+    const modelSlide = document.getElementById("modal-slide-3d");
+    const prevBtn = document.getElementById("modal-media-prev");
+    const nextBtn = document.getElementById("modal-media-next");
+    const toolbar = document.getElementById("modal-3d-toolbar");
+    const pagination = document.getElementById("modal-media-pagination");
+
+    if (activeModalPage === 1 && hasModel && !activeModelViewer) {
+      activeModelViewer = createModelViewerElement(activeModalProduct);
+      modelSlide.appendChild(activeModelViewer);
+    }
+
+    const is3D = activeModalPage === 1 && hasModel;
+    renderSlide.classList.toggle("is-active", !is3D);
+    renderSlide.setAttribute("aria-hidden", String(is3D));
+    modelSlide.classList.toggle("is-active", is3D);
+    modelSlide.setAttribute("aria-hidden", String(!is3D));
+
+    pagination.hidden = !hasModel;
+    prevBtn.hidden = !hasModel;
+    nextBtn.hidden = !hasModel;
+    prevBtn.disabled = activeModalPage === 0;
+    nextBtn.disabled = activeModalPage >= maxPage;
+    toolbar.hidden = !is3D;
+
+    document.querySelectorAll(".media-page-tab").forEach((tab) => {
+      const active = Number(tab.dataset.mediaPage) === activeModalPage;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+    document.querySelectorAll(".media-dot").forEach((dot) => {
+      dot.classList.toggle("active", Number(dot.dataset.mediaPage) === activeModalPage);
+    });
+  }
+
   function openProductModal(productId) {
     const product = getProductById(productId);
     if (!product) return;
@@ -296,20 +355,27 @@
     activeModalProduct = product;
     activeModalSizeIdx = 0;
     activeModalQty = 1;
+    activeModalPage = 0;
+    activeModelViewer = null;
 
-    const media = document.getElementById("modal-product-media");
-    media.innerHTML = "";
+    const renderSlide = document.getElementById("modal-slide-render");
+    const modelSlide = document.getElementById("modal-slide-3d");
+    renderSlide.innerHTML = "";
+    modelSlide.innerHTML = "";
+
     if (product.image) {
       const img = document.createElement("img");
       img.src = product.image;
       img.alt = product.name;
-      media.appendChild(img);
+      renderSlide.appendChild(img);
     } else {
       const box = document.createElement("div");
       box.className = "image-placeholder-inner";
       box.innerHTML = "<span>IMAGE COMING SOON</span>";
-      media.appendChild(box);
+      renderSlide.appendChild(box);
     }
+
+    setModalMediaPage(0);
 
     document.getElementById("modal-product-category").textContent = product.categoryLabel;
     document.getElementById("modal-product-title").textContent = product.name;
@@ -325,6 +391,10 @@
 
   function closeProductModal() {
     document.getElementById("product-modal-backdrop").hidden = true;
+    document.getElementById("modal-slide-render").innerHTML = "";
+    document.getElementById("modal-slide-3d").innerHTML = "";
+    document.getElementById("modal-3d-toolbar").hidden = true;
+    activeModelViewer = null;
     activeModalProduct = null;
   }
 
@@ -886,6 +956,38 @@
     document.getElementById("product-modal-backdrop").addEventListener("click", (e) => {
       if (e.target.id === "product-modal-backdrop") closeProductModal();
     });
+    document.getElementById("modal-media-prev").addEventListener("click", () => {
+      setModalMediaPage(activeModalPage - 1);
+    });
+    document.getElementById("modal-media-next").addEventListener("click", () => {
+      setModalMediaPage(activeModalPage + 1);
+    });
+    document.getElementById("modal-media-pagination").addEventListener("click", (e) => {
+      const target = e.target.closest("[data-media-page]");
+      if (!target) return;
+      setModalMediaPage(Number(target.dataset.mediaPage));
+    });
+    document.getElementById("modal-3d-zoom-in").addEventListener("click", () => {
+      if (activeModelViewer && typeof activeModelViewer.zoom === "function") {
+        activeModelViewer.zoom(2);
+      }
+    });
+    document.getElementById("modal-3d-zoom-out").addEventListener("click", () => {
+      if (activeModelViewer && typeof activeModelViewer.zoom === "function") {
+        activeModelViewer.zoom(-2);
+      }
+    });
+    document.getElementById("modal-3d-reset").addEventListener("click", () => {
+      if (!activeModelViewer || !activeModalProduct) return;
+      activeModelViewer.cameraOrbit = activeModalProduct.modelOrbit || "0deg 75deg auto";
+      activeModelViewer.fieldOfView = "auto";
+      if (typeof activeModelViewer.resetTurntableRotation === "function") {
+        activeModelViewer.resetTurntableRotation();
+      }
+      if (typeof activeModelViewer.jumpCameraToGoal === "function") {
+        activeModelViewer.jumpCameraToGoal();
+      }
+    });
     document.getElementById("modal-qty-minus").addEventListener("click", () => {
       if (activeModalQty > 1) {
         activeModalQty -= 1;
@@ -1173,15 +1275,21 @@
 
     // Global keyboard shortcuts
     document.addEventListener("keydown", (e) => {
+      const modalOpen = !document.getElementById("product-modal-backdrop").hidden;
+      const inInput = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName);
+
       if (e.key === "Escape") {
         closeSearchOverlay();
         closeProductModal();
         closeCartDrawer();
         closeCheckoutModal();
-      } else if (
-        e.key === "/" &&
-        !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)
-      ) {
+      } else if (modalOpen && !inInput && e.key === "ArrowRight") {
+        e.preventDefault();
+        setModalMediaPage(activeModalPage + 1);
+      } else if (modalOpen && !inInput && e.key === "ArrowLeft") {
+        e.preventDefault();
+        setModalMediaPage(activeModalPage - 1);
+      } else if (e.key === "/" && !inInput) {
         e.preventDefault();
         openSearchOverlay();
       }

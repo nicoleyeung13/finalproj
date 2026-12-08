@@ -1,6 +1,5 @@
 // Softveil Product Catalog
-// When product images are ready, place them in assets/images/
-// and set the `image` property on each item (e.g. "assets/images/daily-moisturiser.jpg").
+// Product renders live in assets/images/ and interactive 3D GLBs in assets/models/.
 
 window.SOFTVEIL_PRODUCTS = [
   {
@@ -10,7 +9,9 @@ window.SOFTVEIL_PRODUCTS = [
     categoryLabel: "MOISTURE",
     price: 42,
     rating: 5,
-    image: null,
+    image: "assets/images/face_cream.png",
+    model: "assets/models/face_cream.glb",
+    modelOrbit: "0deg 75deg auto",
     sizes: [
       { label: "50 ML", price: 42 },
       { label: "100 ML", price: 68 }
@@ -25,7 +26,9 @@ window.SOFTVEIL_PRODUCTS = [
     categoryLabel: "CLEANSER",
     price: 36,
     rating: 5,
-    image: null,
+    image: "assets/images/cleanser.png",
+    model: "assets/models/cleanser.glb",
+    modelOrbit: "0deg 80deg auto",
     sizes: [
       { label: "90 G", price: 36 },
       { label: "150 G", price: 54 }
@@ -40,7 +43,9 @@ window.SOFTVEIL_PRODUCTS = [
     categoryLabel: "TREATMENT",
     price: 54,
     rating: 5,
-    image: null,
+    image: "assets/images/serum.png",
+    model: "assets/models/serum.glb",
+    modelOrbit: "0deg 80deg auto",
     sizes: [
       { label: "30 ML", price: 54 },
       { label: "50 ML", price: 78 }
@@ -55,7 +60,9 @@ window.SOFTVEIL_PRODUCTS = [
     categoryLabel: "PREP",
     price: 32,
     rating: 5,
-    image: null,
+    image: "assets/images/toner.png",
+    model: "assets/models/toner.glb",
+    modelOrbit: "0deg 80deg auto",
     sizes: [
       { label: "120 ML", price: 32 },
       { label: "200 ML", price: 46 }
@@ -70,7 +77,9 @@ window.SOFTVEIL_PRODUCTS = [
     categoryLabel: "LIP CARE",
     price: 18,
     rating: 5,
-    image: null,
+    image: "assets/images/lip_balm.png",
+    model: "assets/models/lip_balm.glb",
+    modelOrbit: "0deg 75deg auto",
     sizes: [
       { label: "15 ML", price: 18 }
     ],
@@ -84,7 +93,9 @@ window.SOFTVEIL_PRODUCTS = [
     categoryLabel: "EYE CARE",
     price: 46,
     rating: 5,
-    image: null,
+    image: "assets/images/eye_cream.png",
+    model: "assets/models/eye_cream.glb",
+    modelOrbit: "0deg 75deg auto",
     sizes: [
       { label: "15 ML", price: 46 },
       { label: "30 ML", price: 74 }
