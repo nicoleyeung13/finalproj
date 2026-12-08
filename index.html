@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Softveil — the quiet ritual of skincare</title>
   <link rel="stylesheet" href="styles.css" />
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </head>
 <body>
   <!-- Top Brand Header -->
@@ -42,7 +41,8 @@
         type="button"
         class="nav-link"
         id="nav-cart"
-        aria-haspopup="dialog"
+        aria-haspopup="true"
+        aria-expanded="false"
       >
         CART (<span id="cart-count">0</span>)
       </button>
@@ -63,58 +63,196 @@
         </div>
       </div>
 
-      <section class="catalog-section" aria-label="Featured products">
-        <div class="product-grid" id="home-product-grid"></div>
+      <!-- Bestsellers Carousel -->
+      <section class="bestsellers-section" aria-labelledby="bestsellers-heading">
+        <div class="section-top-row">
+          <h2 id="bestsellers-heading" class="section-heading">Bestsellers</h2>
+        </div>
+        <div class="bestsellers-carousel">
+          <button
+            type="button"
+            class="carousel-arrow carousel-arrow-prev"
+            id="bestsellers-prev"
+            aria-label="Previous bestsellers"
+            hidden
+          >
+            <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M8.5 1.5 1.5 9l7 7.5" /></svg>
+          </button>
+          <div class="bestsellers-track" id="home-bestsellers-track"></div>
+          <button
+            type="button"
+            class="carousel-arrow carousel-arrow-next"
+            id="bestsellers-next"
+            aria-label="Next bestsellers"
+          >
+            <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M1.5 1.5 8.5 9l-7 7.5" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Editorial Brand Story Split -->
+      <section class="story-section" aria-label="About Softveil">
+        <div class="story-split">
+          <article class="story-card">
+            <h2 class="story-brand-title">Softveil</h2>
+            <div class="story-body" id="home-story-body"></div>
+            <div class="story-nav">
+              <button
+                type="button"
+                class="story-chevron-btn"
+                id="home-story-toggle"
+                aria-label="Next brand story slide"
+              >
+                ›
+              </button>
+            </div>
+          </article>
+          <div class="story-media">
+            <img src="assets/images/cream-folds.jpg" alt="Softveil glossy cream texture" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Lineup Banner -->
+      <section class="lineup-section" aria-label="The Softveil lineup">
+        <div class="lineup-banner" id="home-lineup-banner" role="button" tabindex="0" aria-label="Explore the Softveil lineup">
+          <img src="assets/images/lineup-preview.png" alt="The full Softveil skincare lineup" />
+          <button type="button" class="lineup-pill-btn" data-route="shop">
+            The Ritual
+          </button>
+        </div>
       </section>
     </section>
 
     <!-- SHOP VIEW -->
     <section id="view-shop" class="view" hidden aria-labelledby="shop-heading">
-      <div class="subpage-shell">
-        <div class="subpage-header">
-          <div>
-            <p class="eyebrow">FORMULATIONS</p>
-            <h1 id="shop-heading" class="subpage-title">Shop All</h1>
-          </div>
-          <div class="shop-controls">
-            <div class="category-filters" id="category-filters" role="tablist" aria-label="Filter by category">
-              <button type="button" class="filter-pill active" data-category="all">ALL</button>
-              <button type="button" class="filter-pill" data-category="cleansers">CLEANSERS &amp; TONERS</button>
-              <button type="button" class="filter-pill" data-category="treatments">SERUMS &amp; EYE</button>
-              <button type="button" class="filter-pill" data-category="moisture">MOISTURISERS &amp; LIP</button>
-            </div>
-            <label class="sort-control">
-              <span class="sr-only">Sort products</span>
-              <select id="shop-sort" aria-label="Sort products">
-                <option value="featured">SORT: FEATURED</option>
-                <option value="price-asc">PRICE: LOW TO HIGH</option>
-                <option value="price-desc">PRICE: HIGH TO LOW</option>
-                <option value="name-asc">NAME: A TO Z</option>
-              </select>
-            </label>
-          </div>
-        </div>
-
-        <div class="product-grid" id="shop-product-grid"></div>
+      <div class="subpage-shell shop-shell">
+        <h1 id="shop-heading" class="sr-only">Shop All</h1>
+        <div class="product-grid shop-board-grid" id="shop-product-grid"></div>
       </div>
     </section>
 
-    <!-- ABOUT VIEW (clean blank editorial placeholder for user to populate later) -->
+    <!-- ABOUT VIEW -->
     <section id="view-about" class="view" hidden aria-labelledby="about-heading">
       <div class="subpage-shell about-shell">
-        <div class="about-frame">
-          <p class="eyebrow">ABOUT</p>
-          <h1 id="about-heading" class="subpage-title">Softveil</h1>
-          <div class="about-placeholder-block">
-            <p class="about-placeholder-note">
-              About page content will be added here later.
-            </p>
-          </div>
-          <div class="about-actions">
-            <button type="button" class="btn-outline" data-route="shop">
-              RETURN TO SHOP
+        <h1 id="about-heading" class="sr-only">About Softveil</h1>
+        <div class="about-hero-media">
+          <img src="assets/images/about-wave.jpg" alt="Sculptural Softveil skincare texture" />
+        </div>
+        <div class="about-editorial-copy">
+          <p>
+            Softveil is built around the quiet ritual of skincare. We create everyday essentials designed to work together as one routine, with a focus on caring for your skin and making more considered choices about what goes into each product and its packaging.
+          </p>
+          <p>
+            Our collection is made for people of different ages, skin types, and levels of experience with skincare. Used together, the products are designed to boost hydration and radiance, smooth the look of uneven texture, support firmness and elasticity, and soften the appearance of fine lines and wrinkles.
+          </p>
+          <p>
+            From the first cleanse to the last layer of moisture, each step has a purpose.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT DETAIL VIEW (Board 4) -->
+    <section id="view-product" class="view" hidden aria-labelledby="product-page-title">
+      <div class="subpage-shell product-page-shell">
+        <div class="product-page-layout">
+          <div class="product-page-media" id="product-page-media"></div>
+
+          <div class="product-page-info">
+            <h1 id="product-page-title" class="product-page-title"></h1>
+            <p class="product-page-price" id="product-page-price"></p>
+            <p class="product-page-desc" id="product-page-desc"></p>
+
+            <span class="field-label">QUANTITY</span>
+            <div class="product-qty-row">
+              <div class="qty-stepper" aria-label="Quantity">
+                <button type="button" id="product-qty-minus" aria-label="Decrease quantity">-</button>
+                <span id="product-qty-value">1</span>
+                <button type="button" id="product-qty-plus" aria-label="Increase quantity">+</button>
+              </div>
+              <span class="product-page-size" id="product-page-size"></span>
+            </div>
+
+            <button type="button" class="product-add-btn" id="product-add-to-cart">
+              ADD TO BAG
             </button>
           </div>
+        </div>
+
+        <section class="bestsellers-section product-related-section" aria-label="More Softveil formulations">
+          <div class="bestsellers-carousel">
+            <button
+              type="button"
+              class="carousel-arrow carousel-arrow-prev"
+              id="related-prev"
+              aria-label="Previous products"
+              hidden
+            >
+              <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M8.5 1.5 1.5 9l7 7.5" /></svg>
+            </button>
+            <div class="bestsellers-track" id="product-related-track"></div>
+            <button
+              type="button"
+              class="carousel-arrow carousel-arrow-next"
+              id="related-next"
+              aria-label="Next products"
+            >
+              <svg viewBox="0 0 10 18" aria-hidden="true"><path d="M1.5 1.5 8.5 9l-7 7.5" /></svg>
+            </button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- CART PAGE VIEW (fallback route #cart) -->
+    <section id="view-cart" class="view" hidden aria-labelledby="cart-page-heading">
+      <div class="subpage-shell cart-page-shell">
+        <div class="subpage-header">
+          <div>
+            <p class="eyebrow">YOUR BAG</p>
+            <h1 id="cart-page-heading" class="subpage-title">
+              Cart (<span id="cart-page-count">0</span>)
+            </h1>
+          </div>
+          <button type="button" class="btn-outline" data-route="shop">
+            CONTINUE SHOPPING
+          </button>
+        </div>
+
+        <div id="cart-page-empty" class="cart-page-empty-card" hidden>
+          <p class="empty-state-note">Your cart is currently empty.</p>
+          <button type="button" class="btn-solid" data-route="shop">
+            EXPLORE SHOP
+          </button>
+        </div>
+
+        <div id="cart-page-layout" class="cart-page-layout" hidden>
+          <div id="cart-page-items" class="cart-page-items"></div>
+
+          <aside class="cart-summary-card" aria-label="Order summary">
+            <h2 class="account-card-title">ORDER SUMMARY</h2>
+            <p class="cart-page-shipping-note" id="cart-page-shipping-note"></p>
+
+            <div class="cart-summary-lines">
+              <div class="cart-summary-line">
+                <span>SUBTOTAL</span>
+                <span id="cart-page-subtotal">$0.00</span>
+              </div>
+              <div class="cart-summary-line">
+                <span>SHIPPING</span>
+                <span id="cart-page-shipping-cost">$0.00</span>
+              </div>
+              <div class="cart-summary-line cart-summary-total">
+                <span>ESTIMATED TOTAL</span>
+                <span id="cart-page-total">$0.00</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn-solid full-width" id="cart-page-checkout-btn">
+              PROCEED TO CHECKOUT
+            </button>
+          </aside>
         </div>
       </div>
     </section>
@@ -217,7 +355,7 @@
   </main>
 
   <!-- Minimal Editorial Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" hidden>
     <div class="footer-inner">
       <span class="footer-brand">Softveil</span>
       <div class="footer-links">
@@ -225,155 +363,77 @@
         <button type="button" class="footer-link" data-route="about">ABOUT</button>
         <button type="button" class="footer-link" id="footer-search-btn">SEARCH</button>
         <button type="button" class="footer-link" data-route="account">ACCOUNT</button>
+        <button type="button" class="footer-link" id="footer-cart-btn">CART</button>
       </div>
     </div>
   </footer>
 
-  <!-- SEARCH OVERLAY -->
-  <div class="overlay-backdrop" id="search-overlay" hidden role="dialog" aria-modal="true" aria-label="Search products">
-    <div class="search-modal">
-      <div class="search-modal-top">
-        <span class="eyebrow">SEARCH SOFTVEIL</span>
-        <button type="button" class="icon-close" id="close-search-btn" aria-label="Close search">✕</button>
-      </div>
-      <div class="search-input-wrap">
-        <input
-          type="search"
-          id="search-input"
-          class="search-input"
-          placeholder="Search skincare (e.g. serum, balm, toner)..."
-          autocomplete="off"
-        />
-      </div>
-      <div class="search-suggestions" id="search-suggestions">
-        <button type="button" class="suggestion-chip" data-query="moisturiser">MOISTURISER</button>
-        <button type="button" class="suggestion-chip" data-query="balm">BALM</button>
-        <button type="button" class="suggestion-chip" data-query="serum">SERUM</button>
-        <button type="button" class="suggestion-chip" data-query="toner">TONER</button>
-        <button type="button" class="suggestion-chip" data-query="eye">EYE CREAM</button>
-      </div>
-      <div class="search-results" id="search-results"></div>
+  <!-- SEARCH TOP-RIGHT DROPDOWN (Board 5) -->
+  <div class="dropdown-backdrop" id="search-dropdown-backdrop" hidden></div>
+  <aside
+    class="top-dropdown-panel"
+    id="search-dropdown"
+    hidden
+    role="dialog"
+    aria-label="Search products"
+  >
+    <div class="dropdown-header">
+      <h2 class="dropdown-title">search</h2>
+      <button type="button" class="icon-close dropdown-close" id="close-search-btn" aria-label="Close search">x</button>
     </div>
-  </div>
 
-  <!-- PRODUCT DETAIL MODAL -->
-  <div class="overlay-backdrop" id="product-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
-    <div class="product-modal">
-      <button type="button" class="icon-close modal-close-corner" id="close-product-modal" aria-label="Close product details">✕</button>
-      <div class="product-modal-layout">
-        <div class="product-media-column">
-          <div class="product-modal-media" id="modal-product-media">
-            <div class="media-slide is-active" id="modal-slide-render"></div>
-            <div class="media-slide" id="modal-slide-3d" aria-hidden="true"></div>
+    <div class="search-pill-wrap">
+      <input
+        type="search"
+        id="search-input"
+        class="search-pill-input"
+        placeholder="type here"
+        autocomplete="off"
+      />
+    </div>
 
-            <button
-              type="button"
-              class="media-nav-btn media-nav-prev"
-              id="modal-media-prev"
-              aria-label="Previous product view (Rendered image)"
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              class="media-nav-btn media-nav-next"
-              id="modal-media-next"
-              aria-label="Next product view (3D model)"
-            >
-              ›
-            </button>
-
-            <div class="media-3d-toolbar" id="modal-3d-toolbar" hidden>
-              <span class="media-3d-hint">DRAG TO ROTATE · SCROLL TO ZOOM</span>
-              <div class="media-3d-actions">
-                <button type="button" class="media-3d-btn" id="modal-3d-zoom-out" aria-label="Zoom out 3D model">−</button>
-                <button type="button" class="media-3d-btn" id="modal-3d-zoom-in" aria-label="Zoom in 3D model">+</button>
-                <button type="button" class="media-3d-btn media-3d-reset" id="modal-3d-reset" aria-label="Reset 3D camera">RESET</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="media-pagination" id="modal-media-pagination">
-            <div class="media-page-tabs" role="tablist" aria-label="Product media view">
-              <button
-                type="button"
-                class="media-page-tab active"
-                data-media-page="0"
-                role="tab"
-                aria-selected="true"
-              >
-                01 · RENDER
-              </button>
-              <button
-                type="button"
-                class="media-page-tab"
-                data-media-page="1"
-                role="tab"
-                aria-selected="false"
-              >
-                02 · 3D VIEW
-              </button>
-            </div>
-            <div class="media-dots" aria-hidden="true">
-              <button type="button" class="media-dot active" data-media-page="0" tabindex="-1"></button>
-              <button type="button" class="media-dot" data-media-page="1" tabindex="-1"></button>
-            </div>
-          </div>
-        </div>
-        <div class="product-modal-info">
-          <p class="eyebrow" id="modal-product-category"></p>
-          <h2 id="modal-product-title" class="product-modal-title"></h2>
-          <div class="product-modal-meta">
-            <span class="stars" id="modal-product-stars" aria-label="5 out of 5 stars">★★★★★</span>
-            <span class="product-modal-price" id="modal-product-price"></span>
-          </div>
-          <p class="product-modal-desc" id="modal-product-desc"></p>
-
-          <div class="variant-block">
-            <span class="field-label">SIZE</span>
-            <div class="variant-options" id="modal-size-options"></div>
-          </div>
-
-          <div class="modal-actions-row">
-            <div class="qty-stepper" aria-label="Quantity">
-              <button type="button" id="modal-qty-minus" aria-label="Decrease quantity">−</button>
-              <span id="modal-qty-value">1</span>
-              <button type="button" id="modal-qty-plus" aria-label="Increase quantity">+</button>
-            </div>
-            <button type="button" class="btn-solid flex-grow" id="modal-add-to-cart">
-              ADD TO CART
-            </button>
-            <button type="button" class="btn-outline" id="modal-toggle-save" aria-label="Save to account">
-              SAVE
-            </button>
-          </div>
-        </div>
+    <div class="search-suggestions-block" id="search-suggestions-block">
+      <p class="search-suggestions-heading">suggestions:</p>
+      <div class="search-suggestions-list" id="search-suggestions">
+        <button type="button" class="search-suggestion-item" data-query="cleansing milk">cleansing milk</button>
+        <button type="button" class="search-suggestion-item" data-query="eye cream">eye cream</button>
+        <button type="button" class="search-suggestion-item" data-query="daily moisturiser">daily moisturiser</button>
+        <button type="button" class="search-suggestion-item" data-query="toner">toner</button>
+        <button type="button" class="search-suggestion-item" data-query="lip balm">lip balm</button>
+        <button type="button" class="search-suggestion-item" data-query="serum">serum</button>
       </div>
     </div>
-  </div>
 
-  <!-- CART SLIDE-OVER DRAWER -->
-  <div class="drawer-backdrop" id="cart-drawer-backdrop" hidden role="dialog" aria-modal="true" aria-label="Shopping cart">
-    <aside class="cart-drawer">
-      <div class="cart-drawer-header">
-        <h2>CART (<span id="drawer-cart-count">0</span>)</h2>
-        <button type="button" class="icon-close" id="close-cart-btn" aria-label="Close cart">✕</button>
+    <div class="search-results" id="search-results" hidden></div>
+  </aside>
+
+  <!-- CART TOP-RIGHT DROPDOWN (Board 6) -->
+  <div class="dropdown-backdrop" id="cart-dropdown-backdrop" hidden></div>
+  <aside
+    class="top-dropdown-panel cart-dropdown-panel"
+    id="cart-dropdown"
+    hidden
+    role="dialog"
+    aria-label="Shopping cart"
+  >
+    <div class="dropdown-header">
+      <h2 class="dropdown-title"><span id="drawer-cart-count">0</span> <span id="drawer-cart-noun">items</span></h2>
+      <button type="button" class="icon-close dropdown-close" id="close-cart-btn" aria-label="Close cart">x</button>
+    </div>
+
+    <div id="cart-items-container" class="cart-items-container"></div>
+
+    <div id="cart-checkout-container" class="cart-checkout-container" hidden>
+      <div class="cart-shipping-note" id="cart-shipping-note" hidden></div>
+      <div class="cart-subtotal-row" hidden>
+        <span>SUBTOTAL</span>
+        <span id="cart-subtotal">$0.00</span>
       </div>
-
-      <div id="cart-items-container" class="cart-items-container"></div>
-
-      <div id="cart-checkout-container" class="cart-checkout-container" hidden>
-        <div class="cart-shipping-note" id="cart-shipping-note"></div>
-        <div class="cart-subtotal-row">
-          <span>SUBTOTAL</span>
-          <span id="cart-subtotal">$0.00</span>
-        </div>
-        <button type="button" class="btn-solid full-width" id="open-checkout-btn">
-          PROCEED TO CHECKOUT
-        </button>
-      </div>
-    </aside>
-  </div>
+      <button type="button" class="dropdown-checkout-btn" id="open-checkout-btn">
+        CHECK OUT
+      </button>
+    </div>
+  </aside>
 
   <!-- CHECKOUT MODAL -->
   <div class="overlay-backdrop" id="checkout-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="checkout-title">
@@ -416,45 +476,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Corner Auth Prompt Pop-up -->
-  <aside
-    id="auth-corner-popup"
-    class="auth-corner-popup"
-    hidden
-    aria-label="Account sign-in prompt"
-  >
-    <button
-      type="button"
-      class="icon-close corner-popup-close"
-      id="close-corner-popup"
-      aria-label="Dismiss sign-in prompt"
-    >
-      ✕
-    </button>
-    <p class="eyebrow">MEMBER ACCESS</p>
-    <h2 class="corner-popup-title">Join Softveil</h2>
-    <p class="corner-popup-copy">
-      Sign in or create an account to save products and track orders.
-    </p>
-    <div class="corner-popup-actions">
-      <button type="button" class="btn-solid" id="corner-signin-btn">
-        SIGN IN
-      </button>
-      <button type="button" class="btn-outline" id="corner-register-btn">
-        CREATE ACCOUNT
-      </button>
-    </div>
-    <button type="button" class="btn-google corner-google-btn" id="corner-google-btn">
-      <svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
-        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
-        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
-      </svg>
-      <span>CONTINUE WITH GOOGLE</span>
-    </button>
-  </aside>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
