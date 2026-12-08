@@ -211,7 +211,7 @@
     card.className = "product-card";
     card.tabIndex = 0;
     card.setAttribute("role", "button");
-    card.setAttribute("aria-label", `${product.name}, ${formatMoney(product.price)}`);
+    card.setAttribute("aria-label", `${toTitleCase(product.name)}, ${formatMoney(product.price)}`);
 
     const media = document.createElement("div");
     media.className = "product-card-media";
@@ -220,22 +220,27 @@
       img.src = product.image;
       img.alt = product.name;
       media.appendChild(img);
-    } else {
-      const hint = document.createElement("span");
-      hint.className = "product-card-placeholder-hint";
-      hint.textContent = "VIEW DETAILS";
-      media.appendChild(hint);
     }
 
-    const footer = document.createElement("div");
-    footer.className = "product-card-footer";
+    const addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "product-card-add";
+    addBtn.textContent = "ADD TO BAG [+]";
+    addBtn.setAttribute("aria-label", `Add ${toTitleCase(product.name)} to bag`);
+    addBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const defaultSize = product.sizes[0];
+      addToCart(product.id, defaultSize.label, defaultSize.price, 1);
+      showToast(`Added ${toTitleCase(product.name)} to bag`);
+    });
+    media.appendChild(addBtn);
 
-    const meta = document.createElement("div");
-    meta.className = "product-card-meta";
+    const caption = document.createElement("div");
+    caption.className = "product-card-caption";
 
-    const stars = document.createElement("div");
-    stars.className = "rating";
-    stars.setAttribute("aria-label", `Rated ${product.rating.toFixed(1)} out of 5`);
+    const rating = document.createElement("div");
+    rating.className = "rating";
+    rating.setAttribute("aria-label", `Rated ${product.rating.toFixed(1)} out of 5`);
     const starGlyphs = document.createElement("span");
     starGlyphs.className = "stars stars-partial";
     starGlyphs.style.setProperty("--rating-pct", `${(product.rating / 5) * 100}%`);
@@ -245,46 +250,22 @@
     ratingValue.className = "rating-value";
     ratingValue.textContent = product.rating.toFixed(1);
     ratingValue.setAttribute("aria-hidden", "true");
-    stars.appendChild(starGlyphs);
-    stars.appendChild(ratingValue);
+    rating.appendChild(starGlyphs);
+    rating.appendChild(ratingValue);
 
     const title = document.createElement("h2");
     title.className = "product-card-title";
     title.textContent = product.name;
 
-    meta.appendChild(stars);
-    meta.appendChild(title);
-
-    const quick = document.createElement("div");
-    quick.className = "product-card-quick";
-
-    const price = document.createElement("span");
-    price.className = "product-card-price";
-    price.textContent = `$${product.price}`;
-
-    const addBtn = document.createElement("button");
-    addBtn.type = "button";
-    addBtn.className = "quick-add-btn";
-    addBtn.textContent = "+ ADD";
-    addBtn.setAttribute("aria-label", `Add ${product.name} to cart`);
-    addBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const defaultSize = product.sizes[0];
-      addToCart(product.id, defaultSize.label, defaultSize.price, 1);
-      showToast(`Added ${toTitleCase(product.name)} to bag`);
-    });
-
-    quick.appendChild(price);
-    quick.appendChild(addBtn);
-
-    footer.appendChild(meta);
-    media.appendChild(quick);
+    caption.appendChild(rating);
+    caption.appendChild(title);
 
     card.appendChild(media);
-    card.appendChild(footer);
+    card.appendChild(caption);
 
     card.addEventListener("click", () => openProductPage(product.id));
     card.addEventListener("keydown", (e) => {
+      if (e.target !== card) return;
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         openProductPage(product.id);
@@ -416,16 +397,7 @@
     }
 
     grid.innerHTML = "";
-    items.forEach((product, idx) => {
-      grid.appendChild(createProductCard(product));
-      if (idx === 2 && items.length > 3) {
-        const plus = document.createElement("span");
-        plus.className = "shop-row-plus";
-        plus.setAttribute("aria-hidden", "true");
-        plus.textContent = "+";
-        grid.appendChild(plus);
-      }
-    });
+    items.forEach((product) => grid.appendChild(createProductCard(product)));
   }
 
   // =========================================================================
@@ -633,27 +605,16 @@
       }
 
       const info = document.createElement("div");
+      info.className = "search-result-info";
       info.innerHTML = `
-        <div class="product-card-title">${product.name}</div>
-        <div class="stars" style="font-size:0.7rem;margin-top:3px;">${formatStars(product.rating)} · ${formatMoney(product.price)}</div>
+        <div class="search-result-name">${product.name.toLowerCase()}</div>
+        <div class="search-result-meta">${formatMoney(product.price)}</div>
       `;
 
       left.appendChild(thumb);
       left.appendChild(info);
 
-      const addBtn = document.createElement("button");
-      addBtn.type = "button";
-      addBtn.className = "quick-add-btn";
-      addBtn.textContent = "+ ADD";
-      addBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const def = product.sizes[0];
-        addToCart(product.id, def.label, def.price, 1);
-        showToast(`Added ${product.name} to cart`);
-      });
-
       row.appendChild(left);
-      row.appendChild(addBtn);
 
       row.addEventListener("click", () => {
         closeSearchOverlay();
@@ -1230,10 +1191,12 @@
     document.getElementById("search-suggestions").addEventListener("click", (e) => {
       const item = e.target.closest(".search-suggestion-item");
       if (!item) return;
-      const input = document.getElementById("search-input");
-      input.value = item.dataset.query;
-      renderSearchResults(input.value);
-      input.focus();
+      const query = item.dataset.query.toLowerCase();
+      const product =
+        PRODUCTS.find((p) => p.name.toLowerCase() === query) || getSearchMatches(query)[0];
+      if (!product) return;
+      closeSearchOverlay();
+      openProductPage(product.id);
     });
 
     // Product page controls

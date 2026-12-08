@@ -102,7 +102,6 @@ textarea:focus-visible {
   --stepper-ink: #2B2826;
 }
 
-body[data-route="shop"],
 body[data-route="product"],
 body[data-route="cart"],
 body[data-route="account"] {
@@ -579,37 +578,30 @@ body[data-route="account"] {
 
 
 /* ==========================================================================
-   Shop board: 3 x 2 white cards
+   Shop: 3 x 2 square photos, stars + name underneath
+   Sizes are measured from the Shop mockup and scale with the grid width
+   (cqw = 1% of the grid), so proportions stay the same at any size.
    ========================================================================== */
 .product-grid {
+  container-type: inline-size;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 1200px;
+  width: min(89%, 1100px);
   margin: 0 auto;
-  padding: 0 clamp(20px, 5vw, 68px);
-  column-gap: clamp(22px, 3.6vw, 48px);
-  row-gap: clamp(8px, 1.2vw, 16px);
+  column-gap: 6.9cqw;
+  row-gap: 1.7cqw;
 }
 
 .product-card {
-  position: relative;
-  background-color: #FFFFFF;
-  border-radius: 20px;
-  padding: 20px 20px 0;
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  transition: transform var(--transition-smooth);
-}
-
-.product-card:hover {
-  transform: translateY(-3px);
 }
 
 .product-card-media {
+  position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: 12px;
   overflow: hidden;
   background-color: #838781;
 }
@@ -619,31 +611,55 @@ body[data-route="account"] {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.product-card-placeholder-hint {
-  display: none;
+.product-card:hover .product-card-media img {
+  transform: scale(1.02);
 }
 
-.product-card-footer {
+.product-card-add {
+  position: absolute;
+  left: 2.5cqw;
+  right: 2.5cqw;
+  bottom: 2.1cqw;
+  height: 3.65cqw;
+  padding: 0 1.1cqw;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 16px 0 22px;
+  align-items: center;
+  justify-content: flex-end;
+  background: #B1A69C;
+  border: none;
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 1.3cqw;
+  letter-spacing: 0.02em;
+  color: #2B2826;
+  opacity: 0;
+  transition: opacity var(--transition-fast), background-color var(--transition-fast);
 }
 
-.product-card-meta {
+.product-card:hover .product-card-add,
+.product-card:focus-within .product-card-add {
+  opacity: 1;
+}
+
+.product-card-add:hover {
+  background: #A3978C;
+}
+
+.product-card-caption {
+  padding: 1.7cqw 0 0 2cqw;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 1.5cqw;
 }
 
 .stars {
-  color: #2B2421;
+  color: #3D2B2E;
   font-family: var(--font-sans);
-  font-size: 0.82rem;
-  letter-spacing: 0.14em;
+  font-size: 1.65cqw;
+  letter-spacing: 0;
   line-height: 1;
 }
 
@@ -651,15 +667,15 @@ body[data-route="account"] {
 .rating {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.8cqw;
 }
 
 .stars-partial {
   color: transparent;
   background: linear-gradient(
     90deg,
-    #3B3032 var(--rating-pct, 100%),
-    #C9C1BA var(--rating-pct, 100%)
+    #3D2B2E var(--rating-pct, 100%),
+    #B9AFA7 var(--rating-pct, 100%)
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -667,59 +683,26 @@ body[data-route="account"] {
 
 .rating-value {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 1.15cqw;
   line-height: 1;
   color: #575049;
-}
-
-/* Price + "+ ADD" appear on hover, in the photo's bottom-right corner */
-.product-card-media {
-  position: relative;
-}
-
-.product-card-quick {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 4px 4px 12px;
-  background: rgba(255, 255, 255, 0.94);
-  border-radius: 999px;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity var(--transition-fast), transform var(--transition-fast);
-}
-
-.product-card:hover .product-card-quick,
-.product-card:focus-within .product-card-quick {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.product-card-price {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--ink-muted);
-}
-
-@media (hover: none) {
-  .product-card-quick {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 .product-card-title {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.98rem;
+  font-size: 1.75cqw;
   font-weight: 400;
   line-height: 1.2;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: #2B2826;
+}
+
+@media (hover: none) {
+  .product-card-add {
+    opacity: 1;
+  }
 }
 
 .quick-add-btn {
@@ -826,17 +809,7 @@ body[data-route="account"] {
 /* Shop Board 2 Grid */
 .shop-shell {
   max-width: none;
-  padding: clamp(36px, 5vw, 56px) 0 clamp(64px, 9vw, 120px);
-}
-
-.shop-row-plus {
-  grid-column: 1 / -1;
-  justify-self: center;
-  font-family: var(--font-mono);
-  font-size: 15px;
-  line-height: 1;
-  color: #2B2826;
-  pointer-events: none;
+  padding: clamp(28px, 3.6vw, 52px) 0 clamp(80px, 10vw, 140px);
 }
 
 /* About Board 3 Page */
@@ -2251,6 +2224,18 @@ body[data-route="account"] {
   opacity: 0.7;
 }
 
+.search-result-name {
+  font-family: var(--font-sans);
+  font-size: calc(var(--u) * 24);
+  color: #2E2B29;
+}
+
+.search-result-meta {
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 14);
+  color: #575049;
+}
+
 .top-dropdown-panel .empty-state-note {
   font-family: var(--font-sans);
   font-size: calc(var(--u) * 18);
@@ -2401,9 +2386,39 @@ body[data-route="account"] {
 
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 0 14px;
+    width: calc(100% - 28px);
     column-gap: 14px;
     row-gap: 18px;
+  }
+
+  .product-card-add {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    height: 26px;
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  .product-card-caption {
+    padding: 8px 0 0 6px;
+    gap: 6px;
+  }
+
+  .stars {
+    font-size: 12px;
+  }
+
+  .rating {
+    gap: 5px;
+  }
+
+  .rating-value {
+    font-size: 10px;
+  }
+
+  .product-card-title {
+    font-size: 12px;
   }
 
   .about-editorial-copy {
